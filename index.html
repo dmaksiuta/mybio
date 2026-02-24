@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Bio Page — 2026</title>
+
+  <style>
+    :root{
+      --bg0:#060913;
+      --bg1:#0b1220;
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --radius: 22px;
+
+      --g1: radial-gradient(1200px 800px at 15% 15%, rgba(108,99,255,.45), transparent 60%),
+            radial-gradient(900px 700px at 85% 25%, rgba(0,212,255,.30), transparent 60%),
+            radial-gradient(900px 700px at 55% 90%, rgba(255,64,129,.26), transparent 60%);
+      --g2: linear-gradient(135deg, rgba(108,99,255,.92), rgba(0,212,255,.82), rgba(255,64,129,.82));
+      --g3: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+      --blur: blur(16px);
+
+      --ring: 0 0 0 1px rgba(255,255,255,.12), 0 0 0 6px rgba(108,99,255,.18);
+      --ring2: 0 0 0 1px rgba(255,255,255,.14), 0 0 0 10px rgba(0,212,255,.12);
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 50% 0%, rgba(255,255,255,.06), transparent 55%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x: hidden;
+    }
+
+    .bg{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background: var(--g1);
+      filter: blur(18px) saturate(1.05);
+      transform: translateZ(0);
+      animation: float 10s var(--ease) infinite alternate;
+      opacity: .95;
+    }
+    @keyframes float{
+      0%{ transform: translate3d(0,0,0) scale(1); }
+      100%{ transform: translate3d(0,-12px,0) scale(1.02); }
+    }
+
+    .noise{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .08;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .wrap{
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px 46px;
+    }
+
+    .container{
+      width: min(980px, 100%);
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px){
+      .container{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: var(--g3);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      overflow: hidden;
+      position: relative;
+      transform: translateZ(0);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 45%);
+      opacity: .65;
+      pointer-events: none;
+    }
+
+    .profileTop{
+      padding: 22px 22px 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .avatarRow{
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .avatar{
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      position: relative;
+      flex: 0 0 auto;
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+
+    .avatar img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 26px;
+      background: var(--g2);
+      opacity: .18;
+      pointer-events:none;
+    }
+
+    .nameBlock{
+      display: grid;
+      gap: 6px;
+    }
+
+    h1{
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: .2px;
+      line-height: 1.15;
+    }
+
+    .headline{
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.25;
+    }
+
+    .chips{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .chip{
+      font-size: 12px;
+      color: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      padding: 7px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .divider{
+      height: 1px;
+      background: rgba(255,255,255,.12);
+      margin: 0 22px;
+    }
+
+    .actions{
+      padding: 18px 22px 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .btnRow{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 420px){
+      .btnRow{ grid-template-columns: 1fr; }
+    }
+
+    .btn{
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: .2px;
+      transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+      user-select: none;
+      outline: none;
+    }
+
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      background: rgba(255,255,255,.09);
+    }
+
+    .btn:focus-visible{ box-shadow: var(--ring); }
+
+    .btnPrimary{
+      border: 1px solid rgba(255,255,255,.22);
+      background: linear-gradient(135deg, rgba(108,99,255,.85), rgba(0,212,255,.55));
+    }
+    .btnPrimary:hover{
+      background: linear-gradient(135deg, rgba(108,99,255,.95), rgba(0,212,255,.70));
+    }
+    .btnPrimary:focus-visible{ box-shadow: var(--ring2); }
+
+    .btnIcon{ width: 18px; height: 18px; display: inline-block; opacity: .92; }
+
+    .smallNote{ font-size: 12.5px; color: rgba(255,255,255,.62); line-height: 1.35; }
+
+    .right{ display: grid; gap: 22px; }
+
+    .hero{ padding: 24px 24px 18px; }
+
+    .titleRow{
+      display:flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge{
+      flex: 0 0 auto;
+      font-size: 12px;
+      color: rgba(10,20,40,.95);
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.65));
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.25);
+      box-shadow: 0 10px 28px rgba(0,0,0,.22);
+    }
+
+    .hero h2{ margin: 0; font-size: 18px; letter-spacing: .2px; }
+    .hero p{ margin: 10px 0 0; color: rgba(255,255,255,.74); line-height: 1.55; font-size: 14.5px; }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 900px){ .grid{ grid-template-columns: 1fr; } }
+
+    .mini{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 14px 14px;
+      transition: transform .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+    }
+    .mini:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.07);
+    }
+    .mini .k{ font-size: 12px; color: rgba(255,255,255,.6); margin-bottom: 6px; }
+    .mini .v{ font-size: 13.5px; color: rgba(255,255,255,.86); display:flex; gap: 8px; align-items: center; line-height: 1.35; }
+
+    .socials{ padding: 22px 22px 24px; }
+
+    .socialHeader{
+      display:flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .socialHeader h3{ margin:0; font-size: 14px; letter-spacing: .18px; color: rgba(255,255,255,.88); }
+
+    .toggle{ display:inline-flex; align-items:center; gap: 10px; font-size: 12px; color: rgba(255,255,255,.62); user-select:none; }
+
+    .switch{
+      width: 46px; height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      position: relative;
+      cursor: pointer;
+      transition: background .22s var(--ease), border-color .22s var(--ease);
+      flex: 0 0 auto;
+      outline:none;
+    }
+    .switch::after{
+      content:"";
+      position:absolute;
+      width: 20px; height: 20px;
+      top: 50%; left: 3px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+      transition: left .22s var(--ease), background .22s var(--ease);
+    }
+    .switch[aria-checked="true"]{
+      background: rgba(108,99,255,.35);
+      border-color: rgba(108,99,255,.55);
+    }
+    .switch[aria-checked="true"]::after{ left: 23px; }
+
+    .socialGrid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 520px){ .socialGrid{ grid-template-columns: 1fr; } }
+
+    a.social{
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      padding: 14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+    }
+    a.social::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: var(--g2);
+      opacity: 0;
+      transition: opacity .22s var(--ease);
+      pointer-events:none;
+    }
+    a.social:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.07);
+    }
+    a.social:hover::before{ opacity: .12; }
+    a.social:focus-visible{ box-shadow: var(--ring); outline: none; }
+
+    .leftPart{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .ico{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+      box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    }
+
+    .labelBox{ display:grid; gap: 4px; min-width: 0; }
+    .label{ font-weight: 700; letter-spacing: .2px; font-size: 13.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub{ font-size: 12px; color: rgba(255,255,255,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .arrow{
+      width: 18px; height: 18px;
+      opacity: .75;
+      position: relative;
+      z-index: 1;
+      transition: transform .22s var(--ease), opacity .22s var(--ease);
+    }
+    a.social:hover .arrow{ transform: translateX(2px); opacity: .9; }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: min(520px, calc(100% - 28px));
+      background: rgba(10,15,25,.72);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 16px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      padding: 12px 12px;
+      display: none;
+      gap: 10px;
+      align-items: center;
+      z-index: 999;
+    }
+    .toast.show{ display:flex; animation: pop .22s var(--ease) both; }
+    @keyframes pop{
+      from{ transform: translateX(-50%) translateY(10px); opacity: 0; }
+      to{ transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+    .toast .dot{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: rgba(0,212,255,.95);
+      box-shadow: 0 0 0 6px rgba(0,212,255,.14);
+      flex: 0 0 auto;
+    }
+    .toast .msg{ font-size: 13px; color: rgba(255,255,255,.86); line-height: 1.25; flex: 1 1 auto; }
+    .toast button{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.88);
+      border-radius: 12px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: transform .18s var(--ease), background .18s var(--ease);
+    }
+    .toast button:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; }
+      .bg{ animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="noise"></div>
+
+  <main class="wrap">
+    <section class="container" aria-label="Bio page">
+      <aside class="card" aria-label="Profile card">
+        <div class="profileTop">
+          <div class="avatarRow">
+            <div class="avatar">
+              <img src="https://images.unsplash.com/photo-1520975958225-471b3e13b614?auto=format&fit=crop&w=240&q=80" alt="Avatar" />
+            </div>
+
+            <div class="nameBlock">
+              <h1 id="fullName">Ім’я Прізвище</h1>
+              <div class="headline">Front-end Developer • UI/UX • Building modern web products</div>
+              <div class="chips">
+                <span class="chip">Україна</span>
+                <span class="chip">Доступний(а) для роботи</span>
+                <span class="chip">Remote / On-site</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="actions">
+          <div class="btnRow">
+            <button class="btn btnPrimary" id="btnDownload">
+              <svg class="btnIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v10m0 0 4-4m-4 4-4-4" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Download CV
+            </button>
+
+            <button class="btn" id="btnCopy">
+              <svg class="btnIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 9h10v10H9V9Z" stroke="rgba(255,255,255,.78)" stroke-width="2" />
+                <path d="M5 15H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" stroke="rgba(255,255,255,.78)" stroke-width="2" />
+              </svg>
+              Copy links
+            </button>
+          </div>
+
+          <div class="smallNote">
+            Порада: заміни посилання/текст під себе. Якщо маєш готовий PDF CV — встав його в <b>CV_URL</b> у JS.
+          </div>
+        </div>
+      </aside>
+
+      <div class="right">
+        <section class="card hero" aria-label="About">
+          <div class="titleRow">
+            <div>
+              <h2>Про мене</h2>
+              <p>
+                Короткий опис у 2–4 речення: чим займаєшся, які сильні сторони, що шукаєш.
+                Зроби текст конкретним: стек, продукти, досягнення, що любиш робити.
+              </p>
+            </div>
+            <div class="badge">2026 • Modern Bio</div>
+          </div>
+
+          <div class="grid" role="list">
+            <div class="mini" role="listitem">
+              <div class="k">Email</div>
+              <div class="v">you@example.com</div>
+            </div>
+            <div class="mini" role="listitem">
+              <div class="k">Місто</div>
+              <div class="v">Kamianets-Podilskyi</div>
+            </div>
+            <div class="mini" role="listitem">
+              <div class="k">Стек</div>
+              <div class="v">Angular • React • TypeScript</div>
+            </div>
+            <div class="mini" role="listitem">
+              <div class="k">Відкритий(а) до</div>
+              <div class="v">Freelance • Full-time</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card socials" aria-label="Social links">
+          <div class="socialHeader">
+            <h3>Посилання</h3>
+            <div class="toggle" title="Ввімкнути/вимкнути легку анімацію фону">
+              <span>Animate</span>
+              <button class="switch" id="bgSwitch" type="button" role="switch" aria-checked="true" aria-label="Toggle background animation"></button>
+            </div>
+          </div>
+
+          <div class="socialGrid">
+            <a class="social" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <span class="leftPart">
+                <span class="ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M6.5 9.5V18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6.5 6.5h.01" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M10.5 18v-4.2c0-1.9 1.2-3.3 3.1-3.3 1.9 0 2.9 1.3 2.9 3.4V18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="labelBox">
+                  <span class="label">LinkedIn</span>
+                  <span class="sub">linkedin.com/in/yourname</span>
+                </span>
+              </span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="social" href="https://github.com/" target="_blank" rel="noreferrer">
+              <span class="leftPart">
+                <span class="ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 19c-4 1.2-4-2-5-2m10 4v-3c0-.9.3-1.5.8-2-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C18.9 3.4 19.9 3.7 19.9 3.7c.6 1.7.2 3 .1 3.3.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.5.5.9 1.3.9 2.5V21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="labelBox">
+                  <span class="label">GitHub</span>
+                  <span class="sub">github.com/yourname</span>
+                </span>
+              </span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="social" href="https://t.me/" target="_blank" rel="noreferrer">
+              <span class="leftPart">
+                <span class="ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 5 3.7 11.6c-1.2.5-1.1 1.2-.2 1.5l4.4 1.4 10.2-6.4c.5-.3.9-.1.5.2l-8.3 7.5.3 4.3c.4 0 .6-.2.9-.5l2.1-2 4.4 3.2c.8.4 1.4.2 1.6-.8L22 6.2c.2-1.2-.5-1.7-1-1.2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="labelBox">
+                  <span class="label">Telegram</span>
+                  <span class="sub">@yourhandle</span>
+                </span>
+              </span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="social" href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+              <span class="leftPart">
+                <span class="ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" stroke="white" stroke-width="2"/>
+                    <path d="M16.5 7.5h.01" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="white" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="labelBox">
+                  <span class="label">Instagram</span>
+                  <span class="sub">@yourname</span>
+                </span>
+              </span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="social" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
+              <span class="leftPart">
+                <span class="ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 12c0 3.8-.4 5.7-1.3 6.6-.9.9-2.8 1.3-6.6 1.3s-5.7-.4-6.6-1.3C5.6 17.7 5.2 15.8 5.2 12s.4-5.7 1.3-6.6C7.4 4.5 9.3 4.1 13.1 4.1s5.7.4 6.6 1.3C20.6 6.3 21 8.2 21 12Z" stroke="white" stroke-width="2"/>
+                    <path d="M11 9.5 15.5 12 11 14.5v-5Z" fill="white"/>
+                  </svg>
+                </span>
+                <span class="labelBox">
+                  <span class="label">YouTube</span>
+                  <span class="sub">youtube.com/@yourchannel</span>
+                </span>
+              </span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="dot"></div>
+    <div class="msg" id="toastMsg">Copied</div>
+    <button id="toastClose" type="button">OK</button>
+  </div>
+
+  <script>
+    const CV_URL = ""; // наприклад: "assets/cv.pdf"
+
+    const SOCIAL_LINKS = [
+      "https://www.linkedin.com/in/yourname",
+      "https://github.com/yourname",
+      "https://t.me/yourhandle",
+      "https://instagram.com/yourname",
+      "https://youtube.com/@yourchannel"
+    ];
+
+    const $ = (sel) => document.querySelector(sel);
+
+    let toastTimer = null;
+    function showToast(text){
+      const toast = $("#toast");
+      $("#toastMsg").textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    $("#btnDownload").addEventListener("click", () => {
+      if (CV_URL && CV_URL.trim().length > 0){
+        const a = document.createElement("a");
+        a.href = CV_URL;
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        a.download = "";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("Opening CV…");
+        return;
+      }
+
+      const name = ($("#fullName")?.textContent || "Name Surname").trim();
+      const content =
+`${name}
+========================
+Role: Front-end Developer
+
+About:
+- Short summary about you (edit this).
+
+Skills:
+- Angular, React, TypeScript
+- UI/UX, Responsive Design
+
+Contacts:
+- Email: you@example.com
+- LinkedIn: ${SOCIAL_LINKS[0]}
+- GitHub: ${SOCIAL_LINKS[1]}
+
+Last updated: ${new Date().toLocaleDateString("uk-UA")}
+`;
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (name.replace(/\s+/g, "_") || "CV") + ".txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      showToast("CV downloaded (demo .txt)");
+    });
+
+    $("#btnCopy").addEventListener("click", async () => {
+      const text = SOCIAL_LINKS.join("\n");
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Links copied ✅");
+      }catch{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Links copied (fallback) ✅");
+      }
+    });
+
+    const bg = document.querySelector(".bg");
+    const bgSwitch = $("#bgSwitch");
+    bgSwitch.addEventListener("click", () => {
+      const checked = bgSwitch.getAttribute("aria-checked") === "true";
+      bgSwitch.setAttribute("aria-checked", String(!checked));
+      bg.style.animationPlayState = checked ? "paused" : "running";
+      showToast(checked ? "Animation paused" : "Animation on");
+    });
+
+    $("#toastClose").addEventListener("click", () => $("#toast").classList.remove("show"));
+
+    const cards = document.querySelectorAll(".card");
+    const isFinePointer = matchMedia("(pointer:fine)").matches;
+
+    if (isFinePointer){
+      cards.forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          const rotateX = (-y * 4).toFixed(2);
+          const rotateY = (x * 5).toFixed(2);
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
